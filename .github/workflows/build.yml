@@ -1,0 +1,54 @@
+name: Build
+
+# Run by hand from the Actions tab, or by pushing a version tag such as v0.1.0
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      # One system failing should not hide the result of the other
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-latest
+            script: dist:win
+            files: dist/*.exe
+          - name: Linux
+            os: ubuntu-latest
+            script: dist:linux
+            files: |
+              dist/*.AppImage
+              dist/*.deb
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # The pnpm version comes from packageManager in package.json
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm lint
+
+      # Type checks, builds and packages; nothing is published as a release
+      - run: pnpm ${{ matrix.script }} --publish never
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: business-finder-${{ matrix.name }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
