@@ -123,7 +123,8 @@ Work on a `feat/desktop-electron` branch, merged into `main` with `--no-ff`.
 
 The web app can be run from its own folder to compare results.
 
-**M1 is built** and checked on Windows with the packaged app.
+**M1 to M5 are built** and checked on Windows, M5 with the installed app. The Linux
+packages have not been built.
 
 ## 7. Building for Linux
 

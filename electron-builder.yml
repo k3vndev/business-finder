@@ -1,0 +1,30 @@
+appId: com.businessfinder.app
+productName: Business Finder
+directories:
+  output: dist
+  buildResources: build
+# Everything is bundled into out/, so no dependencies ship with the app
+files:
+  - out/**
+  - package.json
+npmRebuild: false
+
+win:
+  target:
+    - target: nsis
+      arch: x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  artifactName: business-finder-setup-${version}.${ext}
+
+# Configured but not tested yet: build on Linux, WSL or Docker
+linux:
+  target:
+    - target: AppImage
+      arch: x64
+    - target: deb
+      arch: x64
+  category: Office
+  executableName: business-finder
+  artifactName: business-finder-${version}-${arch}.${ext}

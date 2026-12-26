@@ -9,7 +9,7 @@ A personal desktop app that finds potential **website redesign** clients, ranks 
 - **User:** only you
 - **Platforms:** desktop only, Windows first and Linux with minimal changes. No phone version
 
-The desktop app is being built here from the earlier Next.js web app, which stays in `../business-finder-web`. [MIGRATION.md](MIGRATION.md) covers the move.
+The desktop app was built here from the earlier Next.js web app, which stays in `../business-finder-web`. [MIGRATION.md](MIGRATION.md) covers the move.
 
 ## 2. What we know so far
 
@@ -165,7 +165,7 @@ The LLM never supplies business facts and does not set the ranking. The model is
 |---|---|---|
 | **1. Search and table** (built) | OSM source, keyword search, table, tabs, CSV export | Searching Barranquilla restaurants shows the list |
 | **2. Website checks and ranking** (built) | Audit, PageSpeed, scoring, reasons | Every lead with a site has a priority you agree with on a sample of 10 |
-| **Desktop migration** | Electron app, local database, Settings, Windows and Linux packages ([MIGRATION.md](MIGRATION.md)) | The installed Windows app does what the web app does; Linux packaging is configured |
+| **Desktop migration** (built) | Electron app, local database, Settings, Windows and Linux packages ([MIGRATION.md](MIGRATION.md)) | The installed Windows app does what the web app does; Linux packaging is configured |
 | **3. Tracking** | Statuses, notes, quoted price, follow-up dates, saved leads | A status you set is still there after restarting the app |
 | **4. LLM** | Site assessment, Spanish drafts, smart search, "Open in WhatsApp" button | A draft needs only small edits before you send it |
 | **5. Google Places** | Second source, source selector, duplicate merging | Clearly more leads with websites than OSM gives |
