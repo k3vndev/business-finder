@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "paths": {
+      "@main/*": ["./src/main/*"],
+      "@shared/*": ["./src/shared/*"],
+      "@types": ["./src/shared/types/index.ts"],
+      "@components": ["./src/renderer/components"],
+      "@components/*": ["./src/renderer/components/*"],
+      "@consts": ["./src/renderer/consts/index.ts"],
+      "@consts/*": ["./src/renderer/consts/*"],
+      "@hooks": ["./src/renderer/hooks"],
+      "@hooks/*": ["./src/renderer/hooks/*"],
+      "@utils": ["./src/renderer/utils/index.ts"],
+      "@utils/*": ["./src/renderer/utils/*"]
+    }
+  }
+}
