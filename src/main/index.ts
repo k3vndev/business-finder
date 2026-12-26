@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { app, BrowserWindow } from 'electron'
+import { app, BrowserWindow, nativeTheme } from 'electron'
 import { registerIpc } from './ipc'
 import { createWindow } from './window'
 
@@ -10,6 +10,8 @@ if (!app.commandLine.hasSwitch('user-data-dir')) {
 
 const start = async () => {
   await app.whenReady()
+  // The app has one theme, so the window frame and native controls follow it
+  nativeTheme.themeSource = 'dark'
 
   registerIpc()
   createWindow()

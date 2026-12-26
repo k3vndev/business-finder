@@ -7,7 +7,7 @@ export const App = () => {
 
   return (
     <>
-      <HeaderSection inSettings={inSettings} onToggle={() => setInSettings(current => !current)} />
+      <HeaderSection inSettings={inSettings} onNavigate={setInSettings} />
       {/* Hidden, not removed, so the results and running checks survive a visit to Settings */}
       <div className={inSettings ? 'hidden' : 'flex flex-1 flex-col'}>
         <LeadsSection />

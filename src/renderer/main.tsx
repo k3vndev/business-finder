@@ -1,5 +1,4 @@
-import '@fontsource-variable/geist'
-import '@fontsource-variable/plus-jakarta-sans'
+import '@fontsource-variable/dm-sans'
 import './styles/globals.css'
 import './styles/animations.css'
 

@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw
 SIZE = 1024
 # Drawn larger, then shrunk, so the edges come out smooth
 SCALE = 4
-ACCENT = "#4f46e5"
+ACCENT = "#723cea"
 WHITE = "#ffffff"
 
 

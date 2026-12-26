@@ -1,3 +1,4 @@
+import { Button } from '@components/button'
 import { Icon } from '@components/icons'
 import { CATEGORIES } from '@shared/categories'
 import { cn } from '@utils'
@@ -13,7 +14,9 @@ interface Props {
   onSearch: (query: string) => void
 }
 
-const inputClass = 'w-full rounded-xl border border-line bg-background px-3 py-2.5 text-base'
+const fieldClass =
+  'flex h-11 items-center gap-2.5 rounded-full bg-surface px-4 focus-within:outline-2 focus-within:outline-accent-bright'
+const inputClass = 'min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted'
 
 export const SearchForm = ({
   city,
@@ -30,55 +33,49 @@ export const SearchForm = ({
   }
 
   return (
-    <div className='rounded-2xl border border-line bg-surface p-4'>
-      <form onSubmit={onSubmit} className='grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end'>
-        <label className='text-sm text-muted'>
-          Keyword
+    <div className='space-y-3'>
+      <form onSubmit={onSubmit} className='flex flex-wrap gap-2'>
+        <label className={cn(fieldClass, 'min-w-60 flex-[3]')}>
+          <Icon name='search' className='size-4 text-muted' aria-hidden />
+          <span className='sr-only'>Keyword</span>
           <input
             value={query}
             onChange={event => onQueryChange(event.target.value)}
-            placeholder='panadería, bakery, odontología…'
+            placeholder='Keyword: panadería, bakery, odontología…'
             required
             minLength={2}
             maxLength={60}
             enterKeyHint='search'
-            className={cn(inputClass, 'mt-1 text-foreground')}
+            className={inputClass}
           />
         </label>
-        <label className='text-sm text-muted'>
-          City
+        <label className={cn(fieldClass, 'min-w-52 flex-[2]')}>
+          <Icon name='map-pin' className='size-4 text-muted' aria-hidden />
+          <span className='sr-only'>City</span>
           <input
             value={city}
             onChange={event => onCityChange(event.target.value)}
             required
             maxLength={100}
-            className={cn(inputClass, 'mt-1 text-foreground')}
+            className={inputClass}
           />
         </label>
-        <button
-          type='submit'
-          disabled={busy}
-          className='flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 font-medium text-accent-foreground disabled:opacity-50'
-        >
-          <Icon name='search' className='size-4' aria-hidden />
+        <Button type='submit' variant='primary' disabled={busy} className='h-11 px-7'>
           Search
-        </button>
+        </Button>
       </form>
-      <ul className='mt-3 flex flex-wrap gap-2'>
+      <ul className='flex flex-wrap gap-2'>
         {CATEGORIES.map(category => (
           <li key={category.id}>
-            <button
-              type='button'
+            <Button
+              variant={activeQuery === category.id ? 'primary' : 'secondary'}
               disabled={busy}
               aria-pressed={activeQuery === category.id}
               onClick={() => onSearch(category.id)}
-              className={cn(
-                'rounded-full border border-line px-3 py-1.5 text-sm disabled:opacity-50',
-                activeQuery === category.id && 'border-accent bg-accent-soft font-medium'
-              )}
+              className='h-8 px-3.5'
             >
               {category.label}
-            </button>
+            </Button>
           </li>
         ))}
       </ul>

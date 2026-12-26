@@ -5,30 +5,46 @@ import type { Audit, Business, Priority, Score } from '@types'
 const MAX_NEED = 60
 
 const need = (business: Business, audit: Audit | undefined, currentYear: number) => {
-  if (!business.website) return { points: MAX_NEED, reasons: ['No website listed'] }
+  if (!business.website) return { points: MAX_NEED, reasons: ['No website listed'], problems: [] }
   // A website that has not been checked cannot be ranked yet
   if (!audit) return undefined
   if (audit.status === 'not-own') {
-    return { points: 55, reasons: [`No site of its own, only ${audit.detail}`] }
+    return { points: 55, reasons: [`No site of its own, only ${audit.detail}`], problems: [] }
   }
-  if (audit.status === 'broken') return { points: MAX_NEED, reasons: [`Site does not load: ${audit.detail}`] }
-  if (audit.status === 'unknown') return { points: 0, reasons: [`Check by hand: ${audit.detail}`] }
+  if (audit.status === 'broken') {
+    return { points: MAX_NEED, reasons: [`Site does not load: ${audit.detail}`], problems: ['Does not load'] }
+  }
+  if (audit.status === 'unknown') {
+    return { points: 0, reasons: [`Check by hand: ${audit.detail}`], problems: ['Check by hand'] }
+  }
 
-  const problems: [boolean, number, string][] = [
-    [!audit.mobileViewport, 35, 'Not built for phones'],
-    [(audit.performance ?? 100) < 50, 20, `Very slow on phones (speed ${audit.performance}/100)`],
+  const problems: [boolean, number, string, string][] = [
+    [!audit.mobileViewport, 35, 'Not built for phones', 'Not built for phones'],
+    [
+      (audit.performance ?? 100) < 50,
+      20,
+      `Very slow on phones (speed ${audit.performance}/100)`,
+      'Slow on phones'
+    ],
     [
       (audit.performance ?? 100) >= 50 && (audit.performance ?? 100) < 70,
       8,
-      `Slow on phones (speed ${audit.performance}/100)`
+      `Slow on phones (speed ${audit.performance}/100)`,
+      'Slow on phones'
     ],
-    [!audit.https, 20, 'No secure connection (HTTPS)'],
+    [!audit.https, 20, 'No secure connection (HTTPS)', 'No HTTPS'],
     [
       audit.copyrightYear !== undefined && audit.copyrightYear <= currentYear - 3,
       15,
-      `Looks outdated (© ${audit.copyrightYear})`
+      `Looks outdated (© ${audit.copyrightYear})`,
+      'Looks outdated'
     ],
-    [!audit.contactForm && !audit.booking, 5, 'No contact form or booking on the home page']
+    [
+      !audit.contactForm && !audit.booking,
+      5,
+      'No contact form or booking on the home page',
+      'No form or booking'
+    ]
   ]
   const found = problems.filter(([applies]) => applies)
   return {
@@ -36,7 +52,8 @@ const need = (business: Business, audit: Audit | undefined, currentYear: number)
       MAX_NEED,
       found.reduce((sum, [, points]) => sum + points, 0)
     ),
-    reasons: found.length > 0 ? found.map(([, , reason]) => reason) : ['No clear problems found']
+    reasons: found.length > 0 ? found.map(([, , reason]) => reason) : ['No clear problems found'],
+    problems: found.map(([, , , name]) => name)
   }
 }
 
@@ -81,6 +98,7 @@ export const scoreLead = (
   return {
     total,
     priority,
+    problems: needed.problems,
     reasons: [...needed.reasons, ...[reach.reason, speedNote].filter(note => note !== undefined)]
   }
 }
