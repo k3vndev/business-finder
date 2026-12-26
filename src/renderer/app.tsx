@@ -1,11 +1,10 @@
-import type { DatabaseStatus } from '@types'
 import { useEffect, useState } from 'react'
 
 export const App = () => {
-  const [status, setStatus] = useState<DatabaseStatus>()
+  const [folder, setFolder] = useState('')
 
   useEffect(() => {
-    window.api.databaseStatus().then(setStatus)
+    window.api.appInfo().then(info => setFolder(info.dataFolder))
   }, [])
 
   return (
@@ -14,12 +13,8 @@ export const App = () => {
         <h1 className='font-semibold'>Business Finder</h1>
       </header>
       <main className='mx-auto w-full max-w-6xl flex-1 space-y-2 px-4 py-4'>
-        <output className='block rounded-xl border border-line bg-surface p-4'>
-          {!status && 'Checking the database…'}
-          {status?.ok && `Database ready. The app has been opened ${status.launches} time(s).`}
-          {status && !status.ok && <span className='text-danger'>Database failed: {status.error}</span>}
-        </output>
-        {status && <p className='break-all text-sm text-muted'>Data folder: {status.folder}</p>}
+        <p className='rounded-xl border border-line bg-surface p-4'>The search screen is not ported yet.</p>
+        {folder && <p className='break-all text-sm text-muted'>Data folder: {folder}</p>}
       </main>
     </>
   )

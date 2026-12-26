@@ -31,10 +31,10 @@ Run `pnpm lint` and `pnpm build` to verify changes. There is no test suite.
 
 ```
 src/
-  main/       Electron main process: window, IPC handlers, storage
+  main/       Electron main process: window, ipc.ts, sources/, audit/, storage/
   preload/    The typed API the screen can call (`window.api`)
   renderer/   The screen: index.html, app.tsx, styles/, and later components/, hooks/, consts/, utils/
-  shared/     Code used by both sides, such as types/
+  shared/     Used by both sides: types/, scoring/, categories.ts
 ```
 
 - Linux must stay easy to build: no native modules and no system-specific features.

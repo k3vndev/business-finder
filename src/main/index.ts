@@ -1,6 +1,6 @@
 import path from 'node:path'
-import { app, BrowserWindow, ipcMain } from 'electron'
-import { openDatabase } from './storage/database'
+import { app, BrowserWindow } from 'electron'
+import { registerIpc } from './ipc'
 import { createWindow } from './window'
 
 // A fixed folder name, the same in development and installed
@@ -11,8 +11,7 @@ if (!app.commandLine.hasSwitch('user-data-dir')) {
 const start = async () => {
   await app.whenReady()
 
-  const status = openDatabase()
-  ipcMain.handle('database-status', () => status)
+  registerIpc()
   createWindow()
 
   app.on('activate', () => {
