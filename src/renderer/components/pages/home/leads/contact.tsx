@@ -23,8 +23,8 @@ export const Contact = ({ business: { phone, email } }: Props) => {
                 {number}
               </a>
               {whatsapp && (
-                <a href={whatsapp} target='_blank' rel='noreferrer' className={`${linkClass} text-accent`}>
-                  <Icon name='chat' className='size-3.5' aria-hidden />
+                <a href={whatsapp} target='_blank' rel='noreferrer' className={linkClass}>
+                  <Icon name='chat' className='size-3.5 text-accent-bright' aria-hidden />
                   WhatsApp
                 </a>
               )}
@@ -44,7 +44,7 @@ export const Contact = ({ business: { phone, email } }: Props) => {
 }
 
 export const Web = ({ business: { website, social } }: Props) => {
-  if (!website && !social) return <span className='text-muted'>None listed</span>
+  if (!website && !social) return null
 
   return (
     <ul>
@@ -52,8 +52,8 @@ export const Web = ({ business: { website, social } }: Props) => {
         url =>
           url && (
             <li key={url}>
-              <a href={url} target='_blank' rel='noreferrer' className={`${linkClass} text-accent`}>
-                <Icon name='globe' className='size-3.5 shrink-0' aria-hidden />
+              <a href={url} target='_blank' rel='noreferrer' className={linkClass}>
+                <Icon name='globe' className='size-3.5 shrink-0 text-muted' aria-hidden />
                 <span className='break-all line-clamp-1'>{siteLabel(url)}</span>
               </a>
             </li>

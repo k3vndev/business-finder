@@ -24,8 +24,7 @@
   "packageManager": "pnpm@10.13.1",
   "devDependencies": {
     "@biomejs/biome": "2.4.2",
-    "@fontsource-variable/geist": "^6.0.0",
-    "@fontsource-variable/plus-jakarta-sans": "^6.0.0",
+    "@fontsource-variable/dm-sans": "^6.0.0",
     "@tailwindcss/vite": "4.3.3",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",

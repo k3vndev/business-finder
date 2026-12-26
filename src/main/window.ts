@@ -17,6 +17,7 @@ export const createWindow = () => {
     minWidth: 800,
     minHeight: 600,
     show: false,
+    backgroundColor: '#010101',
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, '../preload/index.js'),

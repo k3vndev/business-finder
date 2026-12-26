@@ -1,56 +1,39 @@
 @import 'tailwindcss';
 
+/* The values and their use are described in DESIGN.md */
+@theme {
+  --color-background: #010101;
+  --color-surface: #1f1f1f;
+  --color-raised: #2c2c2c;
+  --color-line: #1e1e1e;
+  --color-foreground: #ffffff;
+  --color-muted: #8c8c8c;
+  --color-primary: #ffffff;
+  --color-primary-foreground: #010101;
+  --color-accent: #723cea;
+  --color-accent-bright: #8f5eec;
+  --color-accent-dim: #512d94;
+  --color-accent-faint: #342952;
+  --color-medium: #facc15;
+  --color-low: #fb923c;
+  --color-info: #1fa7e0;
+  --color-danger: #f87171;
+  --font-sans: 'DM Sans Variable', Arial, sans-serif;
+}
+
 :root {
-  --background: #f7f7f8;
-  --surface: #ffffff;
-  --foreground: #18181b;
-  --muted: #5f5f68;
-  --line: #e4e4e7;
-  --accent: #4f46e5;
-  --accent-foreground: #ffffff;
-  --accent-soft: #eef2ff;
-  --danger: #b91c1c;
-  color-scheme: light;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent-soft: var(--accent-soft);
-  --color-danger: var(--danger);
-  --font-sans: 'Geist Variable', Arial, sans-serif;
-  --font-display: 'Plus Jakarta Sans Variable', Arial, sans-serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0c0c0f;
-    --surface: #16161b;
-    --foreground: #ededf0;
-    --muted: #a1a1ab;
-    --line: #2a2a32;
-    --accent: #818cf8;
-    --accent-foreground: #0c0c0f;
-    --accent-soft: #1e1f3a;
-    --danger: #f87171;
-    color-scheme: dark;
-  }
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-background);
+  color: var(--color-foreground);
   font-family: var(--font-sans);
 }
 
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--color-accent-bright);
     outline-offset: 2px;
   }
 

@@ -52,7 +52,8 @@ src/
 - Folders use barrel files (`index.ts`).
 - Merge conditional or overridable classes with `cn()` from `@utils`; never concatenate class strings.
 - Icons are components in `renderer/consts/icons.tsx`. `renderer/components/icons.tsx` is generated from it: never edit it by hand.
-- Theme and utilities live in `src/renderer/styles/globals.css`.
+- Theme and utilities live in `src/renderer/styles/globals.css`. The app is dark only.
+- Follow [DESIGN.md](DESIGN.md) for the look. Reuse `Button` and `Segmented` from `@components`.
 
 ## Code style
 

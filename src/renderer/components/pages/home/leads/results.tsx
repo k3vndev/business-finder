@@ -13,12 +13,12 @@ export const Results = ({ leads, pending, onRecheck }: Props) => {
   const isChecking = ({ website }: Business) => Boolean(website && pending.includes(website))
 
   return (
-    <div className='overflow-x-auto rounded-2xl border border-line bg-surface'>
-      <table className='w-full text-left text-sm'>
-        <thead className='border-b border-line text-muted'>
+    <div className='overflow-x-auto'>
+      <table className='w-full min-w-[44rem] text-left text-sm'>
+        <thead className='border-b border-line text-xs text-muted'>
           <tr>
-            {['Priority', 'Business', 'Reason', 'Phone and email', 'Website and social'].map(title => (
-              <th key={title} scope='col' className='px-3 py-3 font-medium'>
+            {['Priority', 'Business', 'Reason', 'Contact and website'].map(title => (
+              <th key={title} scope='col' className='px-3 py-3 font-normal'>
                 {title}
               </th>
             ))}
@@ -26,28 +26,26 @@ export const Results = ({ leads, pending, onRecheck }: Props) => {
         </thead>
         <tbody className='divide-y divide-line align-top'>
           {leads.map(lead => (
-            <tr key={lead.business.id}>
-              <td className='px-3 py-3'>
+            <tr key={lead.business.id} className='hover:bg-surface/40'>
+              <td className='px-3 py-4'>
                 <PriorityBadge lead={lead} checking={isChecking(lead.business)} />
               </td>
-              <th scope='row' className='w-1/4 px-3 py-3 font-medium'>
+              <th scope='row' className='w-[28%] px-3 py-4 font-medium'>
                 {lead.business.name}
                 <div className='font-normal'>
                   <p className='text-muted capitalize'>{lead.business.category}</p>
                   <Place business={lead.business} />
                 </div>
               </th>
-              <td className='w-1/4 px-3 py-3'>
+              <td className='w-[30%] px-3 py-4'>
                 <Reasons
                   lead={lead}
                   checking={isChecking(lead.business)}
                   onRecheck={() => onRecheck(lead.business)}
                 />
               </td>
-              <td className='px-3 py-3 whitespace-nowrap'>
+              <td className='w-[30%] max-w-64 px-3 py-4'>
                 <Contact business={lead.business} />
-              </td>
-              <td className='min-w-44 max-w-52 px-3 py-3'>
                 <Web business={lead.business} />
               </td>
             </tr>

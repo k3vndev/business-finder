@@ -1,12 +1,14 @@
+import { Button } from '@components/button'
 import { Icon } from '@components/icons'
-import { DEFAULT_CITY } from '@shared/categories'
+import { Segmented } from '@components/segmented'
+import { CATEGORIES, DEFAULT_CITY } from '@shared/categories'
 import type { SearchResponse } from '@types'
-import { cn } from '@utils'
 import { useState } from 'react'
 import { exportCsv } from './export-csv'
 import { type PriorityFilter, type Tab, tabOf, toLeads } from './leads-list'
 import { Results } from './results'
 import { SearchForm } from './search-form'
+import { Summary } from './summary'
 import { useAudits } from './use-audits'
 
 const TABS = [
@@ -16,6 +18,13 @@ const TABS = [
     label: 'New website',
     hint: 'No website of its own found. Check before contacting: the map may be incomplete.'
   }
+] as const
+
+const PRIORITY_OPTIONS = [
+  { id: 'all', label: 'All' },
+  { id: 'high', label: 'High' },
+  { id: 'medium', label: 'Medium' },
+  { id: 'low', label: 'Low' }
 ] as const
 
 interface Search {
@@ -61,8 +70,25 @@ export const LeadsSection = () => {
     lead => (!onlyPhone || lead.business.phone) && (priority === 'all' || lead.score?.priority === priority)
   )
 
+  const title = CATEGORIES.find(({ id }) => id === search?.query)?.label ?? search?.query
+
   return (
-    <main className='mx-auto w-full max-w-6xl flex-1 space-y-4 px-4 py-4'>
+    <main className='mx-auto w-full max-w-6xl flex-1 space-y-6 px-6 pt-2 pb-8'>
+      <div className='flex flex-wrap items-center justify-between gap-4'>
+        <h1 className='text-3xl'>
+          {title ? <span className='first-letter:uppercase'>{title}</span> : 'Find your next client'}
+          {search && <span className='text-muted'> in {search.city.split(',')[0]}</span>}
+        </h1>
+        {data && (
+          <Segmented
+            label='List'
+            options={TABS.map(({ id, label }) => ({ id, label: `${label} (${groups[id].length})` }))}
+            value={tab}
+            onChange={setTab}
+          />
+        )}
+      </div>
+
       <SearchForm
         city={city}
         query={query}
@@ -73,86 +99,65 @@ export const LeadsSection = () => {
         onSearch={value => run({ city, query: value })}
       />
 
-      <output className='block text-sm text-muted'>
+      <output className='block text-sm text-muted empty:hidden'>
         {busy && 'Searching OpenStreetMap. This can take up to a minute…'}
       </output>
 
       {error && (
-        <div role='alert' className='rounded-2xl border border-danger p-4 text-sm'>
+        <div role='alert' className='flex flex-wrap items-center gap-3 rounded-2xl bg-surface p-4 text-sm'>
           <p className='text-danger'>{error}</p>
           {search && (
-            <button onClick={() => run(search)} disabled={busy} className='mt-2 font-medium underline'>
+            <Button onClick={() => run(search)} disabled={busy} className='h-8 bg-raised'>
               Try again
-            </button>
+            </Button>
           )}
         </div>
       )}
 
       {!data && !busy && !error && (
-        <p className='py-10 text-center text-muted'>Pick a category or type a keyword to find businesses.</p>
+        <p className='py-16 text-center text-muted'>Pick a category or type a keyword to find businesses.</p>
       )}
 
       {data && search && (
         <>
-          <div className='flex flex-wrap items-center justify-between gap-3'>
-            <div className='flex rounded-xl border border-line bg-surface p-1'>
-              {TABS.map(({ id, label }) => (
-                <button
-                  key={id}
-                  aria-pressed={tab === id}
-                  onClick={() => setTab(id)}
-                  className={cn(
-                    'rounded-lg px-3 py-1.5 text-sm',
-                    tab === id ? 'bg-accent font-medium text-accent-foreground' : 'text-muted'
-                  )}
-                >
-                  {label} ({groups[id].length})
-                </button>
-              ))}
-            </div>
-            <div className='flex flex-wrap items-center gap-3 text-sm'>
-              <label className='flex items-center gap-2'>
-                Priority
-                <select
-                  value={priority}
-                  onChange={event => setPriority(event.target.value as PriorityFilter)}
-                  className='rounded-lg border border-line bg-surface px-2 py-2 text-base'
-                >
-                  <option value='all'>All</option>
-                  <option value='high'>High</option>
-                  <option value='medium'>Medium</option>
-                  <option value='low'>Low</option>
-                </select>
-              </label>
-              <label className='flex items-center gap-2 py-2'>
-                <input
-                  type='checkbox'
-                  checked={onlyPhone}
-                  onChange={event => setOnlyPhone(event.target.checked)}
-                  className='size-4 accent-accent'
-                />
-                Has phone
-              </label>
-              <button
-                onClick={() => exportCsv(shown, `${search.query} ${tab} ${search.city}`)}
-                disabled={shown.length === 0}
-                className='flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 disabled:opacity-50'
-              >
-                <Icon name='download' className='size-4' aria-hidden />
-                Export CSV
-              </button>
-            </div>
-          </div>
-
           {data.stale && (
             <p role='alert' className='text-sm text-danger'>
               The map servers did not answer, so these are older saved results.
             </p>
           )}
 
-          <p className='text-sm text-muted'>{TABS.find(({ id }) => id === tab)?.hint}</p>
+          {groups[tab].length > 0 && (
+            <Summary leads={groups[tab]} tab={tab} priority={priority} onPriority={setPriority} />
+          )}
 
-          <output className='block text-sm text-muted'>
+          <div className='flex flex-wrap items-center justify-between gap-3'>
+            <p className='text-sm text-muted'>{TABS.find(({ id }) => id === tab)?.hint}</p>
+            <div className='flex flex-wrap items-center gap-2'>
+              <Segmented
+                label='Priority'
+                options={PRIORITY_OPTIONS}
+                value={priority}
+                onChange={setPriority}
+              />
+              <Button
+                variant={onlyPhone ? 'primary' : 'secondary'}
+                aria-pressed={onlyPhone}
+                onClick={() => setOnlyPhone(current => !current)}
+              >
+                <Icon name='phone' className='size-4' aria-hidden />
+                Has phone
+              </Button>
+              <Button
+                onClick={() => exportCsv(shown, `${search.query} ${tab} ${search.city}`)}
+                disabled={shown.length === 0}
+              >
+                <Icon name='download' className='size-4' aria-hidden />
+                Export CSV
+              </Button>
+            </div>
+          </div>
+
+          <output className='block text-sm text-info empty:hidden'>
             {pending.length > 0 && `Checking websites: ${pending.length} left…`}
             {pending.length === 0 && failed > 0 && `${failed} website checks failed. Use "Check website".`}
           </output>
@@ -172,14 +177,10 @@ export const LeadsSection = () => {
                 OpenStreetMap contributors
               </a>
             </p>
-            <button
-              onClick={() => run(search, true)}
-              disabled={busy}
-              className='flex items-center gap-1.5 py-1 disabled:opacity-50'
-            >
+            <Button onClick={() => run(search, true)} disabled={busy} className='h-8'>
               <Icon name='refresh' className='size-3.5' aria-hidden />
               Refresh data
-            </button>
+            </Button>
           </footer>
         </>
       )}

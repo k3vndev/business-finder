@@ -24,4 +24,6 @@ export interface Score {
   total: number
   priority: Priority
   reasons: string[]
+  /** Short names of what is wrong with the website, to count across leads */
+  problems: string[]
 }

@@ -1,3 +1,4 @@
+import { Button } from '@components/button'
 import { Icon } from '@components/icons'
 import type { AppInfo, Result } from '@types'
 import { type FormEvent, useEffect, useState } from 'react'
@@ -8,8 +9,7 @@ const KEY_STATUS = {
   unreadable: 'The saved key was encrypted on another system. Type it again.'
 }
 
-const cardClass = 'space-y-3 rounded-2xl border border-line bg-surface p-4'
-const buttonClass = 'rounded-lg border border-line px-3 py-2 text-sm disabled:opacity-50'
+const rowClass = 'space-y-3 border-t border-line py-6'
 
 export const SettingsSection = () => {
   const [info, setInfo] = useState<AppInfo>()
@@ -38,28 +38,28 @@ export const SettingsSection = () => {
   if (!info) return null
 
   return (
-    <main className='mx-auto w-full max-w-3xl flex-1 space-y-4 px-4 py-4'>
-      <p role='alert' className='text-sm text-danger'>
+    <main className='mx-auto w-full max-w-3xl flex-1 px-6 pt-2 pb-8'>
+      <h1 className='mb-6 text-3xl'>
+        Settings <span className='text-muted'>and your data</span>
+      </h1>
+      <p role='alert' className='mb-3 text-sm text-danger empty:hidden'>
         {error}
       </p>
 
-      <section className={cardClass}>
-        <h2 className='font-medium'>Data folder</h2>
+      <section className={rowClass}>
+        <h2 className='text-base font-medium'>Data folder</h2>
         <p className='text-sm break-all text-muted select-text'>{info.dataFolder}</p>
-        <button
-          onClick={() => apply(window.api.openDataFolder())}
-          className={`${buttonClass} flex items-center gap-2`}
-        >
+        <Button onClick={() => apply(window.api.openDataFolder())}>
           <Icon name='folder' className='size-4' aria-hidden />
           Open folder
-        </button>
+        </Button>
         <p className='text-sm text-muted'>
           To move to another computer, close the app and copy this folder. Saved keys have to be typed again.
         </p>
       </section>
 
-      <section className={cardClass}>
-        <h2 className='font-medium'>PageSpeed key</h2>
+      <section className={rowClass}>
+        <h2 className='text-base font-medium'>PageSpeed key</h2>
         <p className='text-sm text-muted'>{KEY_STATUS[info.pageSpeedKey]}</p>
         <form onSubmit={save} className='flex flex-wrap gap-2'>
           <input
@@ -70,19 +70,13 @@ export const SettingsSection = () => {
             placeholder={info.pageSpeedKey === 'saved' ? 'New key to replace it' : 'Paste your API key'}
             autoComplete='off'
             required
-            className='min-w-64 flex-1 rounded-lg border border-line bg-background px-3 py-2'
+            className='h-10 min-w-64 flex-1 rounded-full bg-surface px-4 text-sm placeholder:text-muted'
           />
-          <button type='submit' className={buttonClass}>
+          <Button type='submit' variant='primary' className='px-6'>
             {info.pageSpeedKey === 'saved' ? 'Replace' : 'Save'}
-          </button>
+          </Button>
           {info.pageSpeedKey !== 'none' && (
-            <button
-              type='button'
-              onClick={() => apply(window.api.removePageSpeedKey(), setInfo)}
-              className={buttonClass}
-            >
-              Remove
-            </button>
+            <Button onClick={() => apply(window.api.removePageSpeedKey(), setInfo)}>Remove</Button>
           )}
         </form>
         <p className='text-sm text-muted'>
