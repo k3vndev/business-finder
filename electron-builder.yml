@@ -2,6 +2,7 @@ appId: com.businessfinder.app
 productName: Business Finder
 directories:
   output: dist
+  buildResources: build
 # Everything is bundled into out/, so no dependencies ship with the app
 files:
   - out/**

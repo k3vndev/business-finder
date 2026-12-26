@@ -1,16 +1,43 @@
 # Business Finder
 
 Desktop app that finds businesses that could use a website redesign, or a first website. See
-[PLAN.md](PLAN.md). It is being moved from a web app: see [MIGRATION.md](MIGRATION.md).
+[PLAN.md](PLAN.md).
 
-## Run
+## Run from source
 
 1. `pnpm install`
 2. `pnpm dev`
 
-## Package
+## Install on Windows
 
-- Windows: `pnpm dist:win`. The installer is written to `dist/`.
-- Linux (not tested yet): `pnpm dist:linux`, run on Linux, WSL or a Docker container.
+1. `pnpm dist:win`
+2. Run `dist/business-finder-setup-<version>.exe`. It is not signed, so SmartScreen warns first: choose
+   "More info", then "Run anyway".
 
-Data is saved in `%APPDATA%\business-finder\data` on Windows and `~/.config/business-finder/data` on Linux.
+To update, build a newer version and run its installer. Your data stays.
+
+## Linux (not tested)
+
+On Linux, WSL or a Docker container:
+
+1. `pnpm install`
+2. `pnpm dist:linux`, which writes an AppImage and a deb to `dist/`.
+
+Some distributions need FUSE 2 to run an AppImage; the deb avoids that.
+
+## PageSpeed key
+
+Website speed is measured with Google PageSpeed Insights. Get a free API key from the Google Cloud console and
+save it in Settings.
+
+## Your data
+
+Saved in `%APPDATA%\business-finder\data` on Windows and `~/.config/business-finder/data` on Linux. Settings
+has a button that opens the folder.
+
+To move to another computer: close the app, copy `data/`, install and open the app there once, close it, and
+replace its `data/` with yours. Type the PageSpeed key again, since it is encrypted for the old system.
+
+## Icon
+
+`build/icon.png` is drawn by `python py/generate_app_icon.py` (needs Pillow).
