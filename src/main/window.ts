@@ -34,6 +34,8 @@ export const createWindow = () => {
     return { action: 'deny' }
   })
   window.webContents.on('will-navigate', event => {
+    // The dev server reloads the page itself
+    if (event.url === window.webContents.getURL()) return
     event.preventDefault()
     openExternal(event.url)
   })

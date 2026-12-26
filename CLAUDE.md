@@ -19,6 +19,7 @@
 | `pnpm dist:win` / `pnpm dist:linux` | Package into `dist/` |
 | `pnpm lint` | Biome check |
 | `pnpm format` | Biome format with write |
+| `pnpm generate:icon-types` | Regenerate the icon map after editing `consts/icons.tsx` (requires Python) |
 
 Run `pnpm lint` and `pnpm build` to verify changes. There is no test suite.
 
@@ -48,6 +49,7 @@ src/
   `@shared/*`. They are declared in `electron.vite.config.ts` and `tsconfig.base.json`.
 - Folders use barrel files (`index.ts`).
 - Merge conditional or overridable classes with `cn()` from `@utils`; never concatenate class strings.
+- Icons are components in `renderer/consts/icons.tsx`. `renderer/components/icons.tsx` is generated from it: never edit it by hand.
 - Theme and utilities live in `src/renderer/styles/globals.css`.
 
 ## Code style
