@@ -25,6 +25,9 @@ export const savedAudit = async (url: string) => {
   return audit && isFresh(audit) ? audit : undefined
 }
 
+/** The last check of a website, even an old one */
+export const anyAudit = async (url: string) => (await storage.get<Audit>(keyFor(url))) ?? undefined
+
 /** HTTPS first, whatever the listing says, then plain HTTP */
 const loadPage = async (listed: URL) => {
   const secure = new URL(listed)

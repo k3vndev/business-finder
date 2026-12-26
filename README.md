@@ -30,6 +30,11 @@ Some distributions need FUSE 2 to run an AppImage; the deb avoids that.
 The **Build** workflow makes the Windows installer and the Linux packages. Run it from the Actions tab, or push
 a tag such as `v0.1.0`, then download the files from the run.
 
+## Tracking leads
+
+Set a status on any result, and add notes, a quoted price or a follow-up date with "Add details". Tracked
+leads are kept on the Saved page. Rejected ones are hidden unless you filter by that status.
+
 ## PageSpeed key
 
 Website speed is measured with Google PageSpeed Insights. Get a free API key from the Google Cloud console and

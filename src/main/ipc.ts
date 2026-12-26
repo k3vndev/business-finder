@@ -3,6 +3,7 @@ import { DEFAULT_CITY } from '@shared/categories'
 import type { AppInfo, Audit, Result, SearchResponse } from '@types'
 import { app, ipcMain, shell } from 'electron'
 import { auditWebsite, savedAudit } from './audit'
+import { listLeads, saveLead } from './leads'
 import { hasWeakEncryption, pageSpeedKeyStatus, removePageSpeedKey, savePageSpeedKey } from './settings'
 import { SourceError, searchOsm } from './sources/osm'
 import { dataFolder } from './storage'
@@ -98,4 +99,6 @@ export const registerIpc = () => {
   )
   ipcMain.handle('search', (_event, request) => search(request))
   ipcMain.handle('audit', (_event, request) => audit(request))
+  ipcMain.handle('list-leads', listLeads)
+  ipcMain.handle('save-lead', (_event, request) => saveLead(request))
 }
