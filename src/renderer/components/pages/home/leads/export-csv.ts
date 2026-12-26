@@ -1,3 +1,4 @@
+import type { LeadRecord } from '@types'
 import type { Lead } from './leads-list'
 
 const BUSINESS_COLUMNS = [
@@ -17,15 +18,18 @@ const cell = (value = '') => {
   return `"${(isFormula ? `'${value}` : value).replace(/"/g, '""')}"`
 }
 
-const COLUMNS = ['priority', 'score', 'reason', ...BUSINESS_COLUMNS]
+const TRACKING_COLUMNS = ['status', 'notes', 'price', 'contactedOn', 'followUpOn'] as const
 
-export const exportCsv = (leads: Lead[], fileName: string) => {
+const COLUMNS = ['priority', 'score', 'reason', ...BUSINESS_COLUMNS, ...TRACKING_COLUMNS]
+
+export const exportCsv = (leads: Lead[], fileName: string, records: Record<string, LeadRecord>) => {
   const rows = leads.map(({ business, score }) =>
     [
       score?.priority,
       score && String(score.total),
       score?.reasons.join('; '),
-      ...BUSINESS_COLUMNS.map(column => business[column])
+      ...BUSINESS_COLUMNS.map(column => business[column]),
+      ...TRACKING_COLUMNS.map(column => String(records[business.id]?.[column] ?? ''))
     ]
       .map(value => cell(value))
       .join(',')

@@ -1,6 +1,7 @@
 import { Button } from '@components/button'
 import { Icon } from '@components/icons'
 import { Segmented } from '@components/segmented'
+import type { TrackingStore } from '@hooks'
 import { CATEGORIES, DEFAULT_CITY } from '@shared/categories'
 import type { SearchResponse } from '@types'
 import { useState } from 'react'
@@ -8,6 +9,7 @@ import { exportCsv } from './export-csv'
 import { type PriorityFilter, type Tab, tabOf, toLeads } from './leads-list'
 import { Results } from './results'
 import { SearchForm } from './search-form'
+import { type StatusFilter, StatusSelect } from './status-filter'
 import { Summary } from './summary'
 import { useAudits } from './use-audits'
 
@@ -32,7 +34,11 @@ interface Search {
   query: string
 }
 
-export const LeadsSection = () => {
+interface Props {
+  tracking: TrackingStore
+}
+
+export const LeadsSection = ({ tracking }: Props) => {
   const [city, setCity] = useState(DEFAULT_CITY)
   const [query, setQuery] = useState('')
   const [search, setSearch] = useState<Search>()
@@ -42,6 +48,7 @@ export const LeadsSection = () => {
   const [tab, setTab] = useState<Tab>('redesign')
   const [onlyPhone, setOnlyPhone] = useState(false)
   const [priority, setPriority] = useState<PriorityFilter>('all')
+  const [status, setStatus] = useState<StatusFilter>('all')
   const { audits, pending, failed, recheck } = useAudits(data)
 
   const run = async (next: Search, fresh = false) => {
@@ -61,13 +68,20 @@ export const LeadsSection = () => {
     setBusy(false)
   }
 
-  const leads = toLeads(data?.businesses ?? [], audits)
+  const statusOf = (id: string) => tracking.records[id]?.status ?? 'new'
+  // Rejected leads stay out of sight unless asked for
+  const leads = toLeads(data?.businesses ?? [], audits).filter(
+    lead => (statusOf(lead.business.id) === 'rejected') === (status === 'rejected')
+  )
   const groups = {
     redesign: leads.filter(lead => tabOf(lead) === 'redesign'),
     new: leads.filter(lead => tabOf(lead) === 'new')
   }
   const shown = groups[tab].filter(
-    lead => (!onlyPhone || lead.business.phone) && (priority === 'all' || lead.score?.priority === priority)
+    lead =>
+      (!onlyPhone || lead.business.phone) &&
+      (priority === 'all' || lead.score?.priority === priority) &&
+      (status === 'all' || statusOf(lead.business.id) === status)
   )
 
   const title = CATEGORIES.find(({ id }) => id === search?.query)?.label ?? search?.query
@@ -139,6 +153,7 @@ export const LeadsSection = () => {
                 value={priority}
                 onChange={setPriority}
               />
+              <StatusSelect value={status} onChange={setStatus} />
               <Button
                 variant={onlyPhone ? 'primary' : 'secondary'}
                 aria-pressed={onlyPhone}
@@ -148,7 +163,7 @@ export const LeadsSection = () => {
                 Has phone
               </Button>
               <Button
-                onClick={() => exportCsv(shown, `${search.query} ${tab} ${search.city}`)}
+                onClick={() => exportCsv(shown, `${search.query} ${tab} ${search.city}`, tracking.records)}
                 disabled={shown.length === 0}
               >
                 <Icon name='download' className='size-4' aria-hidden />
@@ -162,8 +177,12 @@ export const LeadsSection = () => {
             {pending.length === 0 && failed > 0 && `${failed} website checks failed. Use "Check website".`}
           </output>
 
+          <p role='alert' className='text-sm text-danger empty:hidden'>
+            {tracking.error}
+          </p>
+
           {shown.length > 0 ? (
-            <Results leads={shown} pending={pending} onRecheck={recheck} />
+            <Results leads={shown} pending={pending} tracking={tracking} onRecheck={recheck} />
           ) : (
             <p className='py-10 text-center text-muted'>
               No businesses here with these filters. Try the other tab or another keyword.

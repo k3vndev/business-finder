@@ -1,5 +1,6 @@
 import type { Audit } from './audit'
-import type { SearchResponse } from './business'
+import type { Business, SearchResponse } from './business'
+import type { LeadRecord, SavedLeads, Tracking } from './lead'
 
 /** Errors lose their class between processes, so they travel as a message safe to show */
 export type Result<T> = { ok: true; data: T } | { ok: false; error: string }
@@ -30,6 +31,11 @@ export interface AppInfo {
   weakEncryption: boolean
 }
 
+export interface SaveLeadRequest {
+  business: Business
+  tracking: Tracking
+}
+
 /** Everything the screen can ask the main process for */
 export interface DesktopApi {
   appInfo(): Promise<AppInfo>
@@ -38,4 +44,7 @@ export interface DesktopApi {
   removePageSpeedKey(): Promise<Result<AppInfo>>
   search(request: SearchRequest): Promise<Result<SearchResponse>>
   audit(request: AuditRequest): Promise<Result<Audit>>
+  listLeads(): Promise<Result<SavedLeads>>
+  /** Resolves to null when nothing is left to keep */
+  saveLead(request: SaveLeadRequest): Promise<Result<LeadRecord | null>>
 }

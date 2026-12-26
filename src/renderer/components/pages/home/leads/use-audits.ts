@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 const PARALLEL = 2
 
 /** Checks, a couple at a time, every website that has no saved result */
-export const useAudits = (data: SearchResponse | undefined) => {
+export const useAudits = (data: Pick<SearchResponse, 'businesses' | 'audits'> | undefined) => {
   const [audits, setAudits] = useState<Record<string, Audit>>({})
   const [pending, setPending] = useState<string[]>([])
   const [failed, setFailed] = useState(0)

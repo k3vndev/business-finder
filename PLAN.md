@@ -145,7 +145,7 @@ Prices are set per business and most targets should afford one, so ability to pa
 Starting thresholds: High 70+, Medium 40 to 69, Low below 40. Chains and rejected businesses are hidden. Adjust the weights after 30 contacts, based on who replied.
 
 ### Tracking
-Status: new, verified, contacted, replied, won, lost. Notes, quoted price, contact date and follow-up date. Saved in the local database.
+Status: new, verified, contacted, replied, won, lost, rejected. Notes, quoted price, contact date and follow-up date. Saved in the local database for good, apart from the 24 hour search cache, and listed on the Saved page. A lead set back to new with nothing written on it is removed.
 
 ### Settings
 - Data folder: its path and a button to open it, for backups or moving to another computer
@@ -166,7 +166,7 @@ The LLM never supplies business facts and does not set the ranking. The model is
 | **1. Search and table** (built) | OSM source, keyword search, table, tabs, CSV export | Searching Barranquilla restaurants shows the list |
 | **2. Website checks and ranking** (built) | Audit, PageSpeed, scoring, reasons | Every lead with a site has a priority you agree with on a sample of 10 |
 | **Desktop migration** (built) | Electron app, local database, Settings, Windows and Linux packages ([MIGRATION.md](MIGRATION.md)) | The installed Windows app does what the web app does; Linux packaging is configured |
-| **3. Tracking** | Statuses, notes, quoted price, follow-up dates, saved leads | A status you set is still there after restarting the app |
+| **3. Tracking** (built) | Statuses, notes, quoted price, follow-up dates, saved leads | A status you set is still there after restarting the app |
 | **4. LLM** | Site assessment, Spanish drafts, smart search, "Open in WhatsApp" button | A draft needs only small edits before you send it |
 | **5. Google Places** | Second source, source selector, duplicate merging | Clearly more leads with websites than OSM gives |
 | **6. Follow-up** | Due follow-ups view, reply-rate summary | You can see who to contact today |
