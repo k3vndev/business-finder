@@ -17,14 +17,25 @@ export interface AuditRequest {
   force?: boolean
 }
 
+/** unreadable: saved on another system, so it has to be typed again */
+export type KeyStatus = 'none' | 'saved' | 'unreadable'
+
+/** What Settings shows. Saved keys themselves never reach the screen. */
 export interface AppInfo {
   /** Folder that holds the app's data */
   dataFolder: string
+  version: string
+  pageSpeedKey: KeyStatus
+  /** The system cannot protect saved keys properly */
+  weakEncryption: boolean
 }
 
 /** Everything the screen can ask the main process for */
 export interface DesktopApi {
   appInfo(): Promise<AppInfo>
+  openDataFolder(): Promise<Result<null>>
+  savePageSpeedKey(key: string): Promise<Result<AppInfo>>
+  removePageSpeedKey(): Promise<Result<AppInfo>>
   search(request: SearchRequest): Promise<Result<SearchResponse>>
   audit(request: AuditRequest): Promise<Result<Audit>>
 }

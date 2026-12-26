@@ -73,8 +73,22 @@ export const Refresh = (props: Props) => (
   </svg>
 )
 
-export const Logout = (props: Props) => (
+export const Folder = (props: Props) => (
   <svg {...stroke} {...props}>
-    <path d='M14 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8M10 12h10m-3-3 3 3-3 3' />
+    <path d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z' />
+  </svg>
+)
+
+export const Settings = (props: Props) => (
+  <svg {...stroke} {...props}>
+    <path d='M4 7h10M18 7h2M4 17h2M10 17h10' />
+    <circle cx='16' cy='7' r='2' />
+    <circle cx='8' cy='17' r='2' />
+  </svg>
+)
+
+export const Back = (props: Props) => (
+  <svg {...stroke} {...props}>
+    <path d='M19 12H5m6-6-6 6 6 6' />
   </svg>
 )

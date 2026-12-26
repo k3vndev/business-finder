@@ -1,7 +1,9 @@
+import { mkdirSync } from 'node:fs'
 import { DEFAULT_CITY } from '@shared/categories'
-import type { Audit, Result, SearchResponse } from '@types'
-import { ipcMain } from 'electron'
+import type { AppInfo, Audit, Result, SearchResponse } from '@types'
+import { app, ipcMain, shell } from 'electron'
 import { auditWebsite, savedAudit } from './audit'
+import { hasWeakEncryption, pageSpeedKeyStatus, removePageSpeedKey, savePageSpeedKey } from './settings'
 import { SourceError, searchOsm } from './sources/osm'
 import { dataFolder } from './storage'
 
@@ -54,8 +56,46 @@ const audit = async (request: unknown): Promise<Result<Audit>> => {
   }
 }
 
+const appInfo = (): AppInfo => ({
+  dataFolder: dataFolder(),
+  version: app.getVersion(),
+  pageSpeedKey: pageSpeedKeyStatus(),
+  weakEncryption: hasWeakEncryption()
+})
+
+const openDataFolder = async (): Promise<Result<null>> => {
+  mkdirSync(dataFolder(), { recursive: true })
+  // Resolves to a message when the system could not open it
+  const problem = await shell.openPath(dataFolder())
+  return problem ? failed('Could not open the folder. Its path is shown above.') : { ok: true, data: null }
+}
+
+const changeKey = (change: () => boolean): Result<AppInfo> => {
+  try {
+    if (!change()) return failed('This system cannot encrypt the key, so it was not saved.')
+    return { ok: true, data: appInfo() }
+  } catch (error) {
+    console.error('Saving settings failed:', error)
+    return failed('The setting could not be saved.')
+  }
+}
+
+const saveKey = (value: unknown) => {
+  const key = text(value)
+  if (!/^[\w-]{10,200}$/.test(key)) return failed('That does not look like an API key.')
+  return changeKey(() => savePageSpeedKey(key))
+}
+
 export const registerIpc = () => {
-  ipcMain.handle('app-info', () => ({ dataFolder: dataFolder() }))
+  ipcMain.handle('app-info', appInfo)
+  ipcMain.handle('open-data-folder', openDataFolder)
+  ipcMain.handle('save-pagespeed-key', (_event, key) => saveKey(key))
+  ipcMain.handle('remove-pagespeed-key', () =>
+    changeKey(() => {
+      removePageSpeedKey()
+      return true
+    })
+  )
   ipcMain.handle('search', (_event, request) => search(request))
   ipcMain.handle('audit', (_event, request) => audit(request))
 }

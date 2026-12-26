@@ -10,7 +10,9 @@ import {
   MapPin,
   Download,
   Refresh,
-  Logout,
+  Folder,
+  Settings,
+  Back,
 } from '@consts'
 
 export const iconsMap = {
@@ -23,7 +25,9 @@ export const iconsMap = {
   'map-pin': MapPin,
   'download': Download,
   'refresh': Refresh,
-  'logout': Logout,
+  'folder': Folder,
+  'settings': Settings,
+  'back': Back,
 }
 
 export type IconName = keyof typeof iconsMap
