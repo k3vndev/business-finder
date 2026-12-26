@@ -133,7 +133,7 @@ Linux is prepared but **not tested**: there is no Linux system available now. It
 - `pnpm dist:win` on Windows; `pnpm dist:linux` on Linux, WSL or a Docker container.
 - With no native modules, the Linux build needs no extra compile step.
 - Some distributions need FUSE 2 to run an AppImage; the deb package avoids that.
-- The repository has no remote. If it gets one on GitHub, an Actions workflow can build both systems.
+- `.github/workflows/build.yml` builds both systems on GitHub.
 
 ## 8. Risks
 
